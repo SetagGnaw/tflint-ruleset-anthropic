@@ -26,12 +26,45 @@ plugin "anthropic" {
   enabled = true
   version = "0.1.0"
   source  = "github.com/SetagGnaw/tflint-ruleset-anthropic"
+
+  signing_key = <<-KEY
+-----BEGIN PGP PUBLIC KEY BLOCK-----
+
+mQINBGs1hoEBEAC6+tT3nMdHZVUKGQK3TY51a4ihI4cGyqp68wI722yVodhZrk/0
+V3rJRNjiqci9Btde4uLzuFkuXGOFFvBBEGO4tn51ZLo+umXL4FZ6QfzQ2e7UB8hx
+0zx3GwpJAfPr48barvYBqMs8mHfkfmUl/NVBgHYVVIhmNQCh2O0dkEVhFz9E3VDR
+BZbIbdUATEK6I2OQNYJM+Yw6iE4VY6M6TQvPRm41oGcmtMW1WIMiGdoQ+1lidXNS
+SkozQyJfcs6B/YLDgV1LJGO+YY6/X9fxoprcSlZ6wDRUw8Frm46+mKJ7yV9AKS1k
+qojumu44fxygXancHjztc01IEnM9TMWRamW11Qyv5pZhAQIitP5iCvgtVK45fw2H
+SMGyzON/krZOLBiUqfAwaEVubGCyXvHKXYKPfQS32NHg6msS9e0LAk0vQPjN4xvT
+XPxQELulCQf+s8mCn7d5DdAodEXLGnIBhvzBIhVWxGX2P9L9U+xfAi1PmsoGRr06
+x6ikhm2nGxIrw0tLwdU9NMoDEwumEh3hNKvBhE4i7SFOLN2ZYvaKuSPpR9pKsWNH
+YeYNZRbt4ADFHANlQdIbz+huu3SAGlJOvUAW0q7KCQvhcfwhEQ77q1XWUh8EZknp
+Fjus2mHiVoBZ1VA6mq5xPNmrTqmZCfqJZUbNwt/XHdQN+Z9zqhB75L4orwARAQAB
+tCF0ZmxpbnQtcnVsZXNldC1hbnRocm9waWMgcmVsZWFzZXOJAlEEEwEIADsWIQQ4
+QRz4QwG/mu5kkeAMwEUc/ajnjQUCazWGgQIbAwULCQgHAgIiAgYVCgkICwIEFgID
+AQIeBwIXgAAKCRAMwEUc/ajnjR7tD/9jpFgy8ETY26MwMEy1EXqQmrNK8GqxhTvS
+I4LDkf+n2G+fERej7UaYPFZQ9wZXZazJn1n9jFRpIxlYFh4NpojJh5zwPI4E09Zy
+37vcFLFEKOfJ2GqpovZiydyk0kvz7NWbFcWA41Rh/0dXCe3usSMspnE9ki/2lbj0
+vKXn1teUMCxQYgchZ7wE3iEDG337PCYzFOZPd2a1gBHqwYtd/GXtRbZzDOD29L/T
+QnIJY2WpU6FUAlUd7S/X2UbXhENLNa3xtjH8V29OE0agmafyGB6UKgxxiJQe/xbm
+BS0DZITxJ8M79kiy6vfXCJYZSOpqD+UrTvSEWivPVV38n2SJyFuxI5IRCS593O/M
+VaNw9HcIgnFQ1Er+Mp8b1dDsZpbNENtcYL2ytgVRynN0Z7NOYG4oMDxRz25Ewb3i
+dxZr4+pXstV1a18ftLauSGTRz1DZsI82fWPzAAi+M9BwFoUsF+ddBlNSULWb/dbf
+4qpo01buvxDnVvl598bmbyZNqArwUodQCMc8jT33JBt8vPWC6gdXhhlD8sFkgHfB
+g5+qMHB5y6t+z04SmB+oKMWWxAzk0mIpeTICzKlllNevlWYOrVA3fVUIcTqLK+Yd
+WqmPxTaEe1eOR+rsmQdRUaoIy5tt63bchwgGAxdAL+mae+pII8gXvYcR94rj9+ja
+xwWJ7O9QwA==
+=XFmt
+-----END PGP PUBLIC KEY BLOCK-----
+  KEY
 }
 ```
 
 Use the latest version from the
 [releases page](https://github.com/SetagGnaw/tflint-ruleset-anthropic/releases).
-If there is no release yet, [build from source](#building-from-source).
+With `signing_key`, TFLint checks that the release was signed with
+[this project's key](docs/signing-key.asc).
 
 ## Rules
 

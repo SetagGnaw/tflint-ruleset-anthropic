@@ -76,8 +76,8 @@ By contributing, you agree to license your work under the
 
 ## Release (maintainers)
 
-Push a version tag from `main`. The release workflow builds the binaries,
-publishes them with generated notes, and attests the checksums:
+Push a version tag from `main`. Google Cloud Build builds the binaries, signs the
+checksums, and publishes them with generated notes:
 
 ```sh
 git tag v0.1.0
@@ -85,3 +85,26 @@ git push origin v0.1.0
 ```
 
 Then update the version in the README's installation example.
+
+If GitHub does not start the build, start it by hand:
+
+```sh
+gcloud builds triggers run release \
+  --region=us-central1 --tag=v0.1.0
+```
+
+The builds are in [.cloudbuild](.cloudbuild/), and
+[terraform/cloud-build](terraform/cloud-build/main.tf) sets up the Google Cloud
+project.
+
+### Replace the GitHub token
+
+The release build uses a fine-grained GitHub token for this repository, with read
+and write access to contents. When it expires, create a new one and run this.
+Paste the token at the prompt, then press Enter. The token is not shown:
+
+```sh
+printf 'Token: ' && read -rs TOKEN && printf %s "$TOKEN" |
+  gcloud secrets versions add github-release-token --data-file=-
+unset TOKEN
+```
