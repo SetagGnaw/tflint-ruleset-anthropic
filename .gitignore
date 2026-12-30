@@ -1,0 +1,5 @@
+/dist/
+/tflint-ruleset-anthropic
+/tflint-ruleset-anthropic.exe
+.terraform/
+.DS_Store

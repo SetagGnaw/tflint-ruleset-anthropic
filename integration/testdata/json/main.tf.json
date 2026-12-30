@@ -1,0 +1,21 @@
+{
+  "provider": {
+    "anthropic": {
+      "organization_id": "00000000-0000-0000-0000-000000000000",
+      "api_key": "example-key"
+    }
+  },
+  "resource": {
+    "anthropic_beta_environment": {
+      "example": {
+        "name": "example",
+        "config": {
+          "cloud": {
+            "networking": {"limited": {"allow_package_managers": false}},
+            "packages": {"pip": ["pandas"]}
+          }
+        }
+      }
+    }
+  }
+}
