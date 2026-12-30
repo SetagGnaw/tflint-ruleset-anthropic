@@ -2,6 +2,8 @@ package rules
 
 import (
 	"fmt"
+	"path"
+	"slices"
 	"strings"
 
 	"github.com/hashicorp/hcl/v2"
@@ -41,6 +43,15 @@ func (r *AnthropicProviderUnofficialSourceRule) Link() string {
 }
 
 const officialSource = "anthropics/anthropic"
+
+// officialAddresses lists the accepted sources. Another hostname is another
+// registry, which could serve a different provider under the same name. Mirrors
+// do not need an exception, because they keep the original source address.
+var officialAddresses = []string{
+	officialSource,
+	"registry.terraform.io/" + officialSource,
+	"registry.opentofu.org/" + officialSource,
+}
 
 // Check reports Anthropic providers in `required_providers` that have another source.
 func (r *AnthropicProviderUnofficialSourceRule) Check(runner tflint.Runner) error {
@@ -92,11 +103,10 @@ func (r *AnthropicProviderUnofficialSourceRule) checkProvider(runner tflint.Runn
 	if !ok {
 		return nil
 	}
-	// A source is `[hostname/]namespace/type`. Any hostname is accepted, so that mirrors pass.
-	parts := strings.Split(strings.ToLower(source), "/")
-	isAnthropic := provider.Name == "anthropic" || parts[len(parts)-1] == "anthropic"
-	isOfficial := len(parts) >= 2 && strings.Join(parts[len(parts)-2:], "/") == officialSource
-	if !isAnthropic || isOfficial {
+	// A source is `[hostname/]namespace/type`, and is not case-sensitive.
+	normalized := strings.ToLower(source)
+	isAnthropic := provider.Name == "anthropic" || path.Base(normalized) == "anthropic"
+	if !isAnthropic || slices.Contains(officialAddresses, normalized) {
 		return nil
 	}
 	return runner.EmitIssue(
