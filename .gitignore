@@ -3,3 +3,5 @@
 /tflint-ruleset-anthropic.exe
 .terraform/
 .DS_Store
+
+.vscode/
