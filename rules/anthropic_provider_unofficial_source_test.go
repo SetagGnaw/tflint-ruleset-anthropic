@@ -29,6 +29,18 @@ terraform {
 			want: []string{"4: `registry.terraform.io/example/anthropic` is not the official"},
 		},
 		{
+			name: "official namespace on another registry",
+			content: `
+terraform {
+  required_providers {
+    anthropic = {
+      source = "registry.example.com/anthropics/anthropic"
+    }
+  }
+}`,
+			want: []string{"4: `registry.example.com/anthropics/anthropic` is not the official"},
+		},
+		{
 			name: "no source",
 			content: `
 terraform {
@@ -49,8 +61,14 @@ terraform {
       source  = "anthropics/anthropic"
       version = "~> 0.5.1"
     }
-    mirror = {
-      source = "registry.example.com/anthropics/anthropic"
+    terraform = {
+      source = "registry.terraform.io/anthropics/anthropic"
+    }
+    opentofu = {
+      source = "registry.opentofu.org/anthropics/anthropic"
+    }
+    uppercase = {
+      source = "Registry.Terraform.io/Anthropics/Anthropic"
     }
     aws = {
       source = "hashicorp/aws"
