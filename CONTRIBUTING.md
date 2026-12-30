@@ -68,7 +68,11 @@ blocks. TFLint's schema cannot reach inside them. Use `find` and `attribute` fro
 ## Open a pull request
 
 - Keep each pull request to one change, and add tests for it.
-- Run `make test`, `make e2e`, and `make lint` first. CI runs them too.
+- Run `make test`, `make e2e`, and `make lint` first. Google Cloud Build runs them
+  too, on Linux. If you are not a collaborator, a maintainer starts the build with
+  the comment `/gcbrun`.
+- Say which system you tested on. The build only compiles the macOS and Windows
+  tests, and does not run them.
 - Use fake values in examples and tests. Never commit a real credential.
 
 By contributing, you agree to license your work under the

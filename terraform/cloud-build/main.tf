@@ -1,6 +1,6 @@
-# Builds this repository with Google Cloud Build. A push to `main` runs the
-# checks, and a version tag publishes a signed release. Machines run only while
-# a build runs.
+# Builds this repository with Google Cloud Build. Pull requests and pushes to
+# `main` run the checks, and a version tag publishes a signed release. Machines
+# run only while a build runs.
 #
 # Before the first apply, connect GitHub to the project. The command prints a
 # link that you open to approve the Cloud Build GitHub App:
@@ -106,6 +106,27 @@ resource "google_cloudbuild_trigger" "ci" {
     repository = google_cloudbuildv2_repository.ruleset.id
     push {
       branch = "^main$"
+    }
+  }
+
+  depends_on = [google_project_iam_member.logs]
+}
+
+resource "google_cloudbuild_trigger" "pull_request" {
+  name               = "pull-request"
+  description        = "Checks each pull request"
+  location           = var.region
+  service_account    = google_service_account.build["ci"].id
+  filename           = ".cloudbuild/ci.yaml"
+  include_build_logs = "INCLUDE_BUILD_LOGS_WITH_STATUS"
+
+  repository_event_config {
+    repository = google_cloudbuildv2_repository.ruleset.id
+    pull_request {
+      branch = "^main$"
+      # A pull request can change the build itself. For one from outside, wait
+      # until a maintainer has read it and comments `/gcbrun`.
+      comment_control = "COMMENTS_ENABLED_FOR_EXTERNAL_CONTRIBUTORS_ONLY"
     }
   }
 
